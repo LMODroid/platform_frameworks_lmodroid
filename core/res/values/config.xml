@@ -197,6 +197,48 @@
     -->
     <integer name="config_longPressOnAppSwitchBehavior">0</integer>
 
+    <!-- Control the behavior when the user presses the assistant (search) button.
+            0 - Nothing
+            1 - Menu key
+            2 - Recent apps view in SystemUI
+            3 - Launch assist intent
+            4 - Voice Search
+            5 - In-app Search
+            6 - Launch camera
+            7 - Sleep
+            8 - Last app
+            9 - Toggle split screen
+            10 - Kill foreground app
+            11 - Play/pause music playback
+            12 - Screenshot
+            13 - Partial screenshot
+            14 - Cycle ringer mode
+         This needs to match the enums in
+         core/java/com/libremobileos/util/DeviceKeysConstants.java.
+    -->
+    <integer name="config_pressOnAssistBehavior">3</integer>
+
+    <!-- Control the behavior when the user long presses the assistant (search) button.
+            0 - Nothing
+            1 - Menu key
+            2 - Recent apps view in SystemUI
+            3 - Launch assist intent
+            4 - Voice Search
+            5 - In-app Search
+            6 - Launch camera
+            7 - Sleep
+            8 - Last app
+            9 - Toggle split screen
+            10 - Kill foreground app
+            11 - Play/pause music playback
+            12 - Screenshot
+            13 - Partial screenshot
+            14 - Cycle ringer mode
+         This needs to match the enums in
+         core/java/com/libremobileos/util/DeviceKeysConstants.java.
+    -->
+    <integer name="config_longPressOnAssistBehavior">4</integer>
+
     <!-- Hardware keys present on the device with the ability to wake, stored as a bit field.
          This integer should equal the sum of the corresponding value for each
          of the following keys present:

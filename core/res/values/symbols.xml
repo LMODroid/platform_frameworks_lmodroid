@@ -72,6 +72,8 @@
     <!-- Device keys user-customisable behavior -->
     <java-symbol type="integer" name="config_longPressOnMenuBehavior" />
     <java-symbol type="integer" name="config_longPressOnAppSwitchBehavior" />
+    <java-symbol type="integer" name="config_pressOnAssistBehavior" />
+    <java-symbol type="integer" name="config_longPressOnAssistBehavior" />
 
     <!-- Long-press back kill application -->
     <java-symbol type="anim" name="last_app_in" />

@@ -516,6 +516,7 @@ public final class LMOSettings {
         /**
          * Action to perform when the assistant (search) key is long-pressed. (Default
          * is 4)
+         * (Default can be configured via config_longPressOnAssistBehavior)
          * 
          * @hide
          */
@@ -523,6 +524,7 @@ public final class LMOSettings {
 
         /**
          * Action to perform when the app switch key is pressed. (Default is 2)
+         * (Default can be configured via config_pressOnAssistBehavior)
          * 
          * @hide
          */
