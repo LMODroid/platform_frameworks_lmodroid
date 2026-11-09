@@ -196,6 +196,9 @@ public class DisplayHardwareController extends LiveDisplayFeature {
         if (uri == null || uri.equals(DISPLAY_ANTI_FLICKER)) {
             updateAntiFlicker();
         }
+        if (uri == null || uri.equals(DISPLAY_READING_MODE)) {
+            updateReadingMode();
+        }
     }
 
     private synchronized void updateHardware() {
@@ -304,6 +307,17 @@ public class DisplayHardwareController extends LiveDisplayFeature {
             return;
         }
         mHardware.set(LineageHardwareManager.FEATURE_ANTI_FLICKER, isAntiFlickerEnabled());
+    }
+
+    /**
+     * Reading mode
+     */
+    private void updateReadingMode() {
+        if (!mUseReaderMode) {
+            return;
+        }
+        mHardware.set(LineageHardwareManager.FEATURE_READING_ENHANCEMENT,
+                getBoolean(LMOSettings.System.DISPLAY_READING_MODE, false));
     }
 
     /**
