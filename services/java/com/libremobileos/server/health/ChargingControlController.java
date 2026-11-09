@@ -58,6 +58,7 @@ public class ChargingControlController extends LineageHealthFeature {
     private ChargingControlNotification mChargingNotification;
     private LineageHealthBatteryBroadcastReceiver mBattReceiver;
     private BroadcastReceiver mAlarmBroadcastReceiver;
+    private BroadcastReceiver mPowerBroadcastReceiver;
     private boolean mIsEnabled = false;
 
     // Defaults
@@ -253,7 +254,7 @@ public class ChargingControlController extends LineageHealthFeature {
         int battPlugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
 
         if (battStatus == BatteryManager.BATTERY_STATUS_FULL) {
-            mIsControlCancelledOnce = false;
+            setControlCancelledOnce(false);
         }
 
         if (mCurrentProvider.requiresBatteryLevelMonitoring()) {
@@ -291,8 +292,21 @@ public class ChargingControlController extends LineageHealthFeature {
             return;
         }
 
+        setControlCancelledOnce(false);
+
         // Register setting observer
         registerSettings(MODE_URI, LIMIT_URI, ENABLED_URI, START_TIME_URI, TARGET_TIME_URI);
+
+        mPowerBroadcastReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                onPowerStatus(Intent.ACTION_POWER_CONNECTED.equals(intent.getAction()));
+            }
+        };
+        IntentFilter powerFilter = new IntentFilter();
+        powerFilter.addAction(Intent.ACTION_POWER_CONNECTED);
+        powerFilter.addAction(Intent.ACTION_POWER_DISCONNECTED);
+        mContext.registerReceiver(mPowerBroadcastReceiver, powerFilter);
 
         handleSettingChange();
     }
@@ -306,30 +320,24 @@ public class ChargingControlController extends LineageHealthFeature {
     }
 
     protected void resetInternalState() {
-        mIsControlCancelledOnce = false;
+        setControlCancelledOnce(false);
         mChargingNotification.cancel();
 
         mCurrentProvider.reset();
     }
 
-    protected void setChargingCancelledOnce() {
-        mIsControlCancelledOnce = true;
-
-        if (mCurrentProvider.requiresBatteryLevelMonitoring()) {
-            IntentFilter disconnectFilter = new IntentFilter(
-                    Intent.ACTION_POWER_DISCONNECTED);
-
-            // Register a one-time receiver that resets internal state on power
-            // disconnection
-            mContext.registerReceiver(new BroadcastReceiver() {
-                @Override
-                public void onReceive(Context context, Intent intent) {
-                    Log.i(TAG, "Power disconnected, reset internal states");
-                    resetInternalState();
-                    mContext.unregisterReceiver(this);
-                }
-            }, disconnectFilter);
+    private void setControlCancelledOnce(boolean cancelled) {
+        mIsControlCancelledOnce = cancelled;
+        final boolean storedValue = Settings.System.getInt(
+                mContentResolver,
+                LMOSettings.System.CHARGING_CONTROL_CANCELLED_ONCE, 0) != 0;
+        if (storedValue != cancelled) {
+            putBoolean(LMOSettings.System.CHARGING_CONTROL_CANCELLED_ONCE, cancelled);
         }
+    }
+
+    protected void setChargingCancelledOnce() {
+        setControlCancelledOnce(true);
 
         mCurrentProvider.disable();
         mChargingNotification.cancel();
