@@ -174,6 +174,15 @@ public final class LMOSettings {
         public static final String CHARGING_CONTROL_ENABLED = "charging_control_enabled";
 
         /**
+         * Whether charging control has been cancelled for the current charging session.
+         * The value is boolean (1 or 0).
+         *
+         * @hide
+         */
+        public static final String CHARGING_CONTROL_CANCELLED_ONCE =
+                "charging_control_cancelled_once";
+
+        /**
          * Charging control mode, one of AUTO (1; default), CUSTOM (2), or LIMIT (3).
          * 
          * @hide
