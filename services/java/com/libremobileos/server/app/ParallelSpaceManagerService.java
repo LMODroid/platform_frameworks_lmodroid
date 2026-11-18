@@ -605,7 +605,15 @@ public final class ParallelSpaceManagerService extends SystemService {
             final long token = Binder.clearCallingIdentity();
             try {
                 int result = mPackageManager.installExistingPackageAsUser(packageName, userId);
-                return result == PackageManager.INSTALL_SUCCEEDED ? 0 : -1;
+                if (result != PackageManager.INSTALL_SUCCEEDED) {
+                    return -1;
+                }
+                // installExistingPackageAsUser only clears the hidden state when the package
+                // was not installed for the user yet. A clone hidden from its app info page
+                // stays installed, so unhide it explicitly to make it visible again.
+                mPackageManager.setApplicationHiddenSettingAsUser(packageName, false,
+                        UserHandle.of(userId));
+                return 0;
             } catch (PackageManager.NameNotFoundException e) {
                 return -1;
             } finally {
