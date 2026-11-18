@@ -827,6 +827,15 @@ public final class LMOSettings {
          * 0 = 0ff, 1 = on
          */
         public static final String VOLUME_UP_AND_DOWN_MUTE = "volume_up_and_down_mute";
+
+        /**
+         * Actions of the Android TV remote shortcut keys (see keyhandler_keycodes) that differ
+         * from their defaults, as comma separated keycode:action entries, where action is one of
+         * none (do nothing), key:keycode (send that key instead) or app:target (open a package
+         * or package/activity component).
+         * Example: 191:none,192:key:85,193:app:com.example.tv
+         */
+        public static final String ATV_SHORTCUT_KEY_ACTIONS = "atv_shortcut_key_actions";
     }
 
     /**
