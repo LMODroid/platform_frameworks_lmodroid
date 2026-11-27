@@ -30,9 +30,6 @@ import com.android.server.SystemServiceManager;
 public class LMOSystemServer {
     private static final String TAG = "LMOSystemServer";
 
-    private static final String FACE_UNLOCK_SERVICE_CLASS =
-            "com.libremobileos.server.biometrics.FaceUnlockService";
-
     public static void startServices(Context context, SystemServiceManager ssm) {
         String[] externalServices = context.getResources().getStringArray(
                 com.android.internal.R.array.config_externalLMODroidServices);
@@ -40,10 +37,6 @@ public class LMOSystemServer {
         for (String service : externalServices) {
             startService(service, ssm);
         }
-    }
-
-    public static void startFaceUnlockService(Context context, SystemServiceManager ssm) {
-        startService(FACE_UNLOCK_SERVICE_CLASS, ssm);
     }
 
     private static void startService(String service, SystemServiceManager ssm) {

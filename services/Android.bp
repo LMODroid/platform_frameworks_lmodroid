@@ -35,7 +35,6 @@ java_library_static {
     static_libs: [
         "framework-lmodroid.static",
         "kotlinx_coroutines",
-        "LMOFaceServer",
         "lmofreeform-server",
         "org.lineageos.lib.phone",
     ],
