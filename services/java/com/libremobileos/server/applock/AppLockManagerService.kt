@@ -459,7 +459,7 @@ class AppLockManagerService(
         enforceCallingPermission("addPackage")
         checkPackage(packageName, userId)
         val actualUserId = getActualUserId(userId, "addPackage")
-        serviceScope.launch {
+        runBlocking(Dispatchers.Default) {
             mutex.withLock {
                 val config = userConfigMap[actualUserId] ?: run {
                     Slog.e(TAG, "addPackage requested by unknown user id $actualUserId")
@@ -513,7 +513,7 @@ class AppLockManagerService(
         }
         enforceCallingPermission("removePackage")
         val actualUserId = getActualUserId(userId, "removePackage")
-        serviceScope.launch {
+        runBlocking(Dispatchers.Default) {
             mutex.withLock {
                 val config = userConfigMap[actualUserId] ?: run {
                     Slog.e(TAG, "removePackage requested by unknown user id $actualUserId")
